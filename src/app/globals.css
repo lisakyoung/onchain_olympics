@@ -1,26 +1,39 @@
-@import "tailwindcss";
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --charcoal: 11 15 20;
+    --offwhite: 247 247 245;
+    --gold: 200 169 106;
+    --teal: 42 179 166;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-charcoal text-offwhite antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .gold-gradient {
+    @apply bg-gradient-to-r from-gold/80 to-gold;
+  }
+
+  .teal-gradient {
+    @apply bg-gradient-to-r from-teal/80 to-teal;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
 }
